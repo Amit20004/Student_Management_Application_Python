@@ -66,10 +66,28 @@ def update_student():
 
                 curr.execute("update students set name = (%s), age = (%s) where phone = (%s);",(new_name,new_age,phone))
 
-                conn.commit()
-                print("your data is updated successfully")
-                print("Name : ", new_name)
-                print("Age : ", new_age)
-                print("Phone : ", new_phone)
-                curr.close()
+        conn.commit()
+        print("your data is updated successfully")
+        print("Name : ", new_name)
+        print("Age : ", new_age)
+        print("Phone : ", new_phone)
+        curr.close()
 
+
+def delete_student():
+    conn = Connection()
+
+    if conn is None:
+        print("Error while connecting database")     
+    else:
+        curr = conn.cursor()
+        print("do you want to delete some records ?")
+        choice = input("answer with yes or no : ")
+        if choice == "no":
+            return
+        else:
+            phone = int(input("enter the phone number : "))
+            curr.execute("delete  from students where phone = (%s)", (phone,))
+            print("record deleted successfully")
+        conn.commit()
+        curr.close()
